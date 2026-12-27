@@ -1,0 +1,74 @@
+.hero { position: relative; overflow: hidden; min-height: 258px; border: 1px solid #30476a; border-radius: 18px; background: linear-gradient(110deg, #192b46 0%, #172842 55%, #1c3456 100%); box-shadow: var(--shadow); display: flex; align-items: center; }
+.heroArt { position: absolute; inset: 0 0 0 auto; width: 54%; background: url('../assets/knight-hero.svg') center right / cover no-repeat; mask-image: linear-gradient(to right, transparent, #000 18%); }
+.heroContent { position: relative; z-index: 1; padding: 26px 30px; width: 62%; }
+.eyebrow, .cardLabel { display: flex; align-items: center; gap: 9px; }
+.eyebrow { color: #95beff; font-size: 11px; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; margin-bottom: 15px; }
+.hero h2 { font-size: clamp(28px, 3vw, 40px); letter-spacing: -.055em; line-height: 1.15; color: #f1f6ff; }
+.hero p { font-size: 15px; color: #b7c7dd; margin-top: 8px; max-width: 400px; }
+.heroFooter { display: flex; align-items: center; gap: 16px; margin-top: 23px; flex-wrap: wrap; }
+.heroFooter span { display: flex; align-items: center; gap: 7px; font-size: 12px; color: #a8bdd8; white-space: nowrap; }
+.heroFooter i { width: 3px; height: 3px; background: #8198b5; border-radius: 50%; }
+.featureGrid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; margin-top: 20px; }
+.challenge, .progress { min-height: 206px; }
+.challenge { display: flex; align-items: center; gap: 15px; justify-content: space-between; }
+.challengeContent { min-width: 0; }
+.cardLabel { color: #dce6f4; font-size: 15px; font-weight: 650; letter-spacing: -.015em; }
+.goldIcon, .blueIcon { width: 31px; height: 31px; display: grid; place-items: center; border-radius: 9px; flex: 0 0 auto; }
+.goldIcon { color: var(--gold); background: #3c3022; }
+.blueIcon { color: #8ebaff; background: #203450; }
+.challenge h3, .progress h3 { font-size: 18px; font-weight: 680; }
+.challenge h3 { margin-top: 15px; }
+.challenge p, .progress p { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.textLink { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 650; color: #88b6ff; }
+.textLink:hover { color: #c0d8ff; }
+.challenge .textLink, .progress .textLink { margin-top: 15px; }
+.miniBoard { width: clamp(90px, 12vw, 145px); flex: 0 0 auto; border: 3px solid #263b55; border-radius: 8px; overflow: hidden; }
+.progressBody { display: flex; gap: 15px; align-items: center; margin-top: 13px; }
+.ring { width: 63px; height: 63px; flex: 0 0 63px; position: relative; display: grid; place-items: center; }
+.ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.ringTrack, .ringFill { fill: none; stroke-width: 6; }
+.ringTrack { stroke: #26364c; }
+.ringFill { stroke: var(--primary); stroke-linecap: round; }
+.ring strong { font-size: 15px; color: #b9d2fa; }
+.actions, .recent { margin-top: 29px; }
+.actionGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.actionCard { position: relative; display: flex; flex-direction: column; align-items: flex-start; padding: 17px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); transition: transform var(--transition), border-color var(--transition), background var(--transition); }
+.actionCard:hover { transform: translateY(-2px); border-color: #44628a; background: #172338; }
+.actionIcon { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px; margin-bottom: 13px; }
+.blue { background: #203653; color: #88b7ff; }
+.purple { background: #302b49; color: #b6a0f5; }
+.gold { background: #392f25; color: #e4b86e; }
+.teal { background: #1e373b; color: #79c6c0; }
+.chevron { position: absolute; right: 14px; top: 19px; color: #72849b; }
+.actionCard strong { font-size: 15px; letter-spacing: -.02em; }
+.actionCard small { color: var(--muted); font-size: 12px; line-height: 1.5; margin-top: 4px; }
+.recentPanel { padding: 16px 20px !important; }
+.emptyGames, .gameRow { display: flex; align-items: center; gap: 12px; }
+.emptyGames > span { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 11px; background: #202e42; color: #91a6c2; }
+.emptyGames strong, .gameRow strong { font-size: 14px; }
+.emptyGames p, .gameRow span { color: var(--muted); font-size: 13px; }
+.gameRow + .gameRow { border-top: 1px solid var(--border); margin-top: 12px; padding-top: 12px; }
+.gameRow span { margin-left: auto; }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 1150px) {
+  .heroContent { width: 65%; }
+  .heroFooter { gap: 9px; }
+  .featureGrid { grid-template-columns: 1.1fr 1fr; }
+  .challenge, .progress { padding: 18px !important; }
+}
+@media (max-width: 950px) {
+  .featureGrid { grid-template-columns: 1fr; }
+  .challenge, .progress { min-height: 0; }
+  .miniBoard { width: 115px; }
+  .actionGrid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .hero { min-height: 280px; align-items: flex-end; }
+  .heroArt { width: 70%; opacity: .43; }
+  .heroContent { width: 100%; padding: 23px; }
+  .hero p { max-width: 290px; }
+  .heroFooter { margin-top: 18px; }
+  .actionGrid { gap: 10px; }
+  .actionCard { padding: 13px; }
+  .miniBoard { width: 90px; }
+}

@@ -1,0 +1,52 @@
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.card { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.card h2 { font-size: 22px; }
+.card p, .muted { color: var(--muted); font-size: 14px; }
+.card > a:last-child { margin-top: auto; }
+.badge { display: inline-flex; align-items: center; gap: 6px; border-radius: 20px; background: #20344e; color: #a9cbff; padding: 5px 10px; font-size: 12px; font-weight: 650; }
+.iconBox { width: 42px; height: 42px; display: grid; place-items: center; background: #20344e; color: var(--blue); border-radius: 12px; }
+.track { height: 6px; background: #26364c; border-radius: 10px; width: 100%; overflow: hidden; }
+.fill { height: 100%; background: var(--primary); border-radius: inherit; }
+.split { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(260px, .8fr); gap: 22px; align-items: start; }
+.stack { display: grid; gap: 16px; min-width: 0; }
+.boardPanel { padding: 12px; }
+.boardArea { max-width: 640px; width: 100%; margin: 0 auto; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.status { font-size: 15px; font-weight: 650; color: var(--text); display: flex; align-items: center; gap: 8px; }
+.status::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #6ea8ff; }
+.panelTitle { font-size: 20px; margin-bottom: 12px; }
+.moveEntry { display: grid; gap: 7px; font-size: 13px; color: var(--muted); }
+.moveEntry > div, .inputRow { display: flex; gap: 8px; }
+.moveEntry input { min-width: 0; flex: 1; }
+.input, .moveEntry input, .field textarea, .field select, .field input, .chatForm input { background: #0d1521; border: 1px solid #30415a; color: var(--text); border-radius: 9px; padding: 10px 12px; }
+.field { display: grid; gap: 7px; color: var(--muted); font-size: 13px; }
+.field textarea { min-height: 78px; resize: vertical; width: 100%; }
+.field select { width: 100%; }
+.moveEntry small, .error { color: #ffacaa; font-size: 13px; }
+.lessonLayout { display: grid; grid-template-columns: minmax(190px, .7fr) minmax(0, 1.6fr); gap: 20px; }
+.lessonNav { display: grid; gap: 7px; }
+.lessonNav a { display: flex; gap: 8px; align-items: center; padding: 10px; border-radius: 8px; color: var(--muted); font-size: 14px; }
+.lessonNav a[aria-current=page] { background: #20344e; color: #a9cbff; }
+.lessonText { color: #c0ccdd; line-height: 1.75; }
+.lessonText h3 { margin: 18px 0 6px; }
+.list { display: grid; gap: 8px; }
+.moveList { display: flex; flex-wrap: wrap; gap: 6px; max-height: 150px; overflow: auto; }
+.moveList button { background: #1b293c; border: 1px solid #30415a; border-radius: 7px; color: var(--text); padding: 5px 9px; }
+.moveList button[aria-current=true] { background: #315b94; }
+.value { font-size: 30px; font-weight: 700; color: var(--blue); letter-spacing: -.05em; }
+.pv { font-family: ui-monospace, monospace; font-size: 13px; line-height: 1.7; overflow-wrap: anywhere; color: #c3d2e6; }
+.stat { font-size: 32px; font-weight: 720; letter-spacing: -.05em; }
+.statLabel { color: var(--muted); font-size: 14px; }
+.chart { width: 100%; height: 130px; display: block; }
+.settingsRow { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 17px 0; }
+.settingsRow + .settingsRow { border-top: 1px solid var(--border); }
+.settingsRow select { max-width: 160px; }
+.settingsRow input { accent-color: var(--primary); width: 20px; height: 20px; }
+.chat { display: grid; gap: 14px; min-height: 320px; align-content: start; max-height: 55vh; overflow: auto; }
+.message { min-width: 0; overflow-wrap: anywhere; max-width: 85%; padding: 12px 16px; border-radius: 14px; background: #1c2b40; color: #d3e0f1; font-size: 14px; white-space: pre-wrap; line-height: 1.6; }
+.userMessage { justify-self: end; background: #244774; }
+.chatForm { display: flex; gap: 8px; margin-top: 16px; }
+.chatForm input { min-width: 0; flex: 1; }
+@media (max-width: 1100px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 950px) { .split, .lessonLayout { grid-template-columns: 1fr; } }
+@media (max-width: 580px) { .grid { grid-template-columns: 1fr; } }

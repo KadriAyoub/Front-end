@@ -1,0 +1,779 @@
+{
+  "date": "2026-12-27T22:45:29.189Z",
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+  "depth": 8,
+  "results": [
+    {
+      "id": "audit-my6fqm63-short-mate",
+      "white": "Staunton, Howard",
+      "black": "Brodie",
+      "plies": 29,
+      "source": "https://www.pgnmentor.com/events/London1851.pgn",
+      "terminal": {
+        "type": "mate",
+        "value": 0,
+        "winner": "w"
+      },
+      "searches": 29,
+      "workers": 29,
+      "seconds": 3,
+      "perspectiveErrors": [],
+      "errors": [],
+      "positions": 30,
+      "arrows": 29,
+      "retries": 6,
+      "mateScoreMoves": 2,
+      "swings": 2,
+      "stats": {
+        "w": {
+          "count": 15,
+          "accuracy": 94,
+          "counts": {
+            "brilliant": 0,
+            "great": 2,
+            "best": 7,
+            "excellent": 0,
+            "good": 2,
+            "book": 3,
+            "inaccuracy": 0,
+            "mistake": 1,
+            "miss": 0,
+            "blunder": 0,
+            "forced": 0
+          }
+        },
+        "b": {
+          "count": 14,
+          "accuracy": 70,
+          "counts": {
+            "brilliant": 0,
+            "great": 0,
+            "best": 3,
+            "excellent": 0,
+            "good": 2,
+            "book": 3,
+            "inaccuracy": 1,
+            "mistake": 3,
+            "miss": 0,
+            "blunder": 2,
+            "forced": 0
+          }
+        }
+      },
+      "special": [
+        {
+          "ply": 17,
+          "san": "Bxb2",
+          "type": "great",
+          "loss": 0,
+          "best": "c1b2",
+          "before": "+1.42",
+          "after": "+1.58",
+          "pv": [
+            "c1b2",
+            "b4a5",
+            "b1c3",
+            "a5c3"
+          ]
+        },
+        {
+          "ply": 29,
+          "san": "Nf6#",
+          "type": "great",
+          "loss": 0,
+          "best": "d5f6",
+          "before": "+M1",
+          "after": "+M0",
+          "pv": [
+            "d5f6"
+          ]
+        }
+      ],
+      "lastScore": "+M0"
+    },
+    {
+      "id": "audit-my6fqm63-short-decisive",
+      "white": "Williams, Elijah",
+      "black": "Loewenthal, Johann Jacob",
+      "plies": 24,
+      "source": "https://www.pgnmentor.com/events/London1851.pgn",
+      "terminal": null,
+      "searches": 25,
+      "workers": 25,
+      "seconds": 3,
+      "perspectiveErrors": [],
+      "errors": [],
+      "positions": 25,
+      "arrows": 24,
+      "retries": 1,
+      "mateScoreMoves": 0,
+      "swings": 1,
+      "stats": {
+        "w": {
+          "count": 12,
+          "accuracy": 87,
+          "counts": {
+            "brilliant": 0,
+            "great": 0,
+            "best": 5,
+            "excellent": 1,
+            "good": 4,
+            "book": 1,
+            "inaccuracy": 0,
+            "mistake": 0,
+            "miss": 0,
+            "blunder": 1,
+            "forced": 0
+          }
+        },
+        "b": {
+          "count": 12,
+          "accuracy": 92,
+          "counts": {
+            "brilliant": 0,
+            "great": 2,
+            "best": 3,
+            "excellent": 4,
+            "good": 1,
+            "book": 0,
+            "inaccuracy": 1,
+            "mistake": 0,
+            "miss": 0,
+            "blunder": 0,
+            "forced": 1
+          }
+        }
+      },
+      "special": [
+        {
+          "ply": 12,
+          "san": "dxe5",
+          "type": "great",
+          "loss": 5,
+          "best": "d6e5",
+          "before": "+1.25",
+          "after": "+1.30",
+          "pv": [
+            "d6e5",
+            "f3b3",
+            "f8c5",
+            "c4f7"
+          ]
+        },
+        {
+          "ply": 24,
+          "san": "Qxf7",
+          "type": "great",
+          "loss": 0,
+          "best": "e7f7",
+          "before": "-4.03",
+          "after": "-4.77",
+          "pv": [
+            "e7f7",
+            "e6h3",
+            "f8e8",
+            "c1g5"
+          ]
+        }
+      ],
+      "lastScore": "-4.77"
+    },
+    {
+      "id": "audit-my6fqm63-medium-special",
+      "white": "Szen, Jozsef",
+      "black": "Horwitz, Bernhard",
+      "plies": 75,
+      "source": "https://www.pgnmentor.com/events/London1851.pgn",
+      "terminal": null,
+      "searches": 76,
+      "workers": 76,
+      "seconds": 8,
+      "perspectiveErrors": [],
+      "errors": [],
+      "positions": 76,
+      "arrows": 75,
+      "retries": 5,
+      "mateScoreMoves": 0,
+      "swings": 1,
+      "stats": {
+        "w": {
+          "count": 38,
+          "accuracy": 91,
+          "counts": {
+            "brilliant": 0,
+            "great": 1,
+            "best": 13,
+            "excellent": 11,
+            "good": 3,
+            "book": 3,
+            "inaccuracy": 4,
+            "mistake": 1,
+            "miss": 0,
+            "blunder": 0,
+            "forced": 2
+          }
+        },
+        "b": {
+          "count": 37,
+          "accuracy": 88,
+          "counts": {
+            "brilliant": 0,
+            "great": 1,
+            "best": 15,
+            "excellent": 9,
+            "good": 4,
+            "book": 2,
+            "inaccuracy": 2,
+            "mistake": 3,
+            "miss": 0,
+            "blunder": 1,
+            "forced": 0
+          }
+        }
+      },
+      "special": [
+        {
+          "ply": 11,
+          "san": "Nxd4",
+          "type": "great",
+          "loss": 0,
+          "best": "f3d4",
+          "before": "+0.58",
+          "after": "+0.77",
+          "pv": [
+            "f3d4",
+            "e5d4",
+            "e4e5",
+            "f6d5"
+          ]
+        },
+        {
+          "ply": 66,
+          "san": "Rxe8",
+          "type": "great",
+          "loss": 0,
+          "best": "b8e8",
+          "before": "+5.97",
+          "after": "+5.80",
+          "pv": [
+            "b8e8",
+            "g3d3",
+            "f4f3",
+            "d3f3"
+          ]
+        }
+      ],
+      "lastScore": "+5.51"
+    },
+    {
+      "id": "audit-my6fqm63-long-promotion",
+      "white": "Capablanca, Jose Raul",
+      "black": "Alekhine, Alexander",
+      "plies": 132,
+      "source": "https://www.pgnmentor.com/events/WorldChamp1927.pgn",
+      "terminal": null,
+      "searches": 133,
+      "workers": 133,
+      "seconds": 14,
+      "perspectiveErrors": [],
+      "errors": [],
+      "positions": 133,
+      "arrows": 132,
+      "retries": 7,
+      "mateScoreMoves": 4,
+      "swings": 1,
+      "stats": {
+        "w": {
+          "count": 66,
+          "accuracy": 92,
+          "counts": {
+            "brilliant": 0,
+            "great": 3,
+            "best": 29,
+            "excellent": 13,
+            "good": 8,
+            "book": 3,
+            "inaccuracy": 1,
+            "mistake": 4,
+            "miss": 0,
+            "blunder": 1,
+            "forced": 4
+          }
+        },
+        "b": {
+          "count": 66,
+          "accuracy": 95,
+          "counts": {
+            "brilliant": 0,
+            "great": 2,
+            "best": 36,
+            "excellent": 16,
+            "good": 4,
+            "book": 3,
+            "inaccuracy": 3,
+            "mistake": 2,
+            "miss": 0,
+            "blunder": 0,
+            "forced": 0
+          }
+        }
+      },
+      "special": [
+        {
+          "ply": 45,
+          "san": "Qxc3",
+          "type": "great",
+          "loss": 0,
+          "best": "c2c3",
+          "before": "+0.05",
+          "after": "+0.50",
+          "pv": [
+            "c2c3",
+            "g5e7"
+          ]
+        },
+        {
+          "ply": 65,
+          "san": "exf6",
+          "type": "great",
+          "loss": 0,
+          "best": "e5f6",
+          "before": "-0.21",
+          "after": "+0.01",
+          "pv": [
+            "e5f6",
+            "e8c6",
+            "d1e1"
+          ]
+        },
+        {
+          "ply": 77,
+          "san": "Kxg2",
+          "type": "great",
+          "loss": 0,
+          "best": "g1g2",
+          "before": "-0.62",
+          "after": "-0.56",
+          "pv": [
+            "g1g2",
+            "f5d5",
+            "g2h2",
+            "d5c5"
+          ]
+        },
+        {
+          "ply": 126,
+          "san": "cxd2",
+          "type": "great",
+          "loss": 0,
+          "best": "c3d2",
+          "before": "-2.40",
+          "after": "-3.13",
+          "pv": [
+            "c3d2",
+            "a6a7",
+            "d2d1r",
+            "a7a8q"
+          ]
+        },
+        {
+          "ply": 130,
+          "san": "Qg1+",
+          "type": "great",
+          "loss": 0,
+          "best": "f1g1",
+          "before": "−M4",
+          "after": "−M2",
+          "pv": [
+            "f1g1",
+            "h2h3",
+            "d1d7",
+            "g3g4"
+          ]
+        }
+      ],
+      "lastScore": "−M1"
+    },
+    {
+      "id": "audit-my6fqm63-long-draw",
+      "white": "Alekhine, Alexander",
+      "black": "Capablanca, Jose Raul",
+      "plies": 172,
+      "source": "https://www.pgnmentor.com/events/WorldChamp1927.pgn",
+      "terminal": null,
+      "searches": 173,
+      "workers": 173,
+      "seconds": 19,
+      "perspectiveErrors": [],
+      "errors": [],
+      "positions": 173,
+      "arrows": 172,
+      "retries": 0,
+      "mateScoreMoves": 0,
+      "swings": 0,
+      "stats": {
+        "w": {
+          "count": 86,
+          "accuracy": 97,
+          "counts": {
+            "brilliant": 0,
+            "great": 2,
+            "best": 34,
+            "excellent": 38,
+            "good": 7,
+            "book": 2,
+            "inaccuracy": 1,
+            "mistake": 0,
+            "miss": 0,
+            "blunder": 0,
+            "forced": 2
+          }
+        },
+        "b": {
+          "count": 86,
+          "accuracy": 97,
+          "counts": {
+            "brilliant": 0,
+            "great": 2,
+            "best": 37,
+            "excellent": 37,
+            "good": 8,
+            "book": 1,
+            "inaccuracy": 1,
+            "mistake": 0,
+            "miss": 0,
+            "blunder": 0,
+            "forced": 0
+          }
+        }
+      },
+      "special": [
+        {
+          "ply": 64,
+          "san": "Kxe6",
+          "type": "great",
+          "loss": 0,
+          "best": "e7e6",
+          "before": "-0.20",
+          "after": "-0.90",
+          "pv": [
+            "e7e6",
+            "a4b6",
+            "c8b8",
+            "b6a8"
+          ]
+        },
+        {
+          "ply": 65,
+          "san": "Nxb6",
+          "type": "great",
+          "loss": 0,
+          "best": "a4b6",
+          "before": "-0.90",
+          "after": "-0.52",
+          "pv": [
+            "a4b6",
+            "c8b8",
+            "b6a8",
+            "b8b3"
+          ]
+        },
+        {
+          "ply": 67,
+          "san": "Nxa8",
+          "type": "great",
+          "loss": 0,
+          "best": "b6a8",
+          "before": "-0.50",
+          "after": "-0.31",
+          "pv": [
+            "b6a8",
+            "b8b3",
+            "c2c3",
+            "f8a8"
+          ]
+        },
+        {
+          "ply": 92,
+          "san": "Ne6+",
+          "type": "great",
+          "loss": 0,
+          "best": "c7e6",
+          "before": "+2.85",
+          "after": "+2.24",
+          "pv": [
+            "c7e6",
+            "f4e3",
+            "f5f4",
+            "e3f2"
+          ]
+        }
+      ],
+      "lastScore": "-0.26"
+    },
+    {
+      "id": "audit-my6fqm63-repetition",
+      "white": "Steinitz, William",
+      "black": "Lasker, Emanuel",
+      "plies": 96,
+      "source": "https://www.pgnmentor.com/events/WorldChamp1894.pgn",
+      "terminal": {
+        "type": "cp",
+        "value": 0
+      },
+      "searches": 95,
+      "workers": 95,
+      "seconds": 10,
+      "perspectiveErrors": [],
+      "errors": [],
+      "positions": 97,
+      "arrows": 95,
+      "retries": 2,
+      "mateScoreMoves": 0,
+      "swings": 0,
+      "stats": {
+        "w": {
+          "count": 48,
+          "accuracy": 95,
+          "counts": {
+            "brilliant": 0,
+            "great": 2,
+            "best": 24,
+            "excellent": 11,
+            "good": 4,
+            "book": 3,
+            "inaccuracy": 3,
+            "mistake": 1,
+            "miss": 0,
+            "blunder": 0,
+            "forced": 0
+          }
+        },
+        "b": {
+          "count": 48,
+          "accuracy": 96,
+          "counts": {
+            "brilliant": 0,
+            "great": 0,
+            "best": 21,
+            "excellent": 17,
+            "good": 6,
+            "book": 3,
+            "inaccuracy": 0,
+            "mistake": 1,
+            "miss": 0,
+            "blunder": 0,
+            "forced": 0
+          }
+        }
+      },
+      "special": [
+        {
+          "ply": 47,
+          "san": "bxc3",
+          "type": "great",
+          "loss": 0,
+          "best": "b2c3",
+          "before": "0.00",
+          "after": "+0.35",
+          "pv": [
+            "b2c3",
+            "e7d8"
+          ]
+        },
+        {
+          "ply": 75,
+          "san": "Bxb1",
+          "type": "great",
+          "loss": 3,
+          "best": "c2b1",
+          "before": "-0.14",
+          "after": "-0.17",
+          "pv": [
+            "c2b1",
+            "c4a4",
+            "e2f4",
+            "a4a1"
+          ]
+        }
+      ],
+      "lastScore": "0.00"
+    },
+    {
+      "id": "audit-my6fqm63-stalemate",
+      "white": "Kortschnoj, Viktor",
+      "black": "Karpov, Anatoly",
+      "plies": 247,
+      "source": "https://www.pgnmentor.com/events/WorldChamp1978.pgn",
+      "terminal": {
+        "type": "cp",
+        "value": 0
+      },
+      "searches": 247,
+      "workers": 247,
+      "seconds": 26,
+      "perspectiveErrors": [],
+      "errors": [],
+      "positions": 248,
+      "arrows": 247,
+      "retries": 4,
+      "mateScoreMoves": 0,
+      "swings": 1,
+      "stats": {
+        "w": {
+          "count": 124,
+          "accuracy": 95,
+          "counts": {
+            "brilliant": 0,
+            "great": 2,
+            "best": 59,
+            "excellent": 45,
+            "good": 11,
+            "book": 1,
+            "inaccuracy": 4,
+            "mistake": 1,
+            "miss": 1,
+            "blunder": 0,
+            "forced": 0
+          }
+        },
+        "b": {
+          "count": 123,
+          "accuracy": 95,
+          "counts": {
+            "brilliant": 0,
+            "great": 4,
+            "best": 65,
+            "excellent": 31,
+            "good": 10,
+            "book": 0,
+            "inaccuracy": 6,
+            "mistake": 2,
+            "miss": 0,
+            "blunder": 0,
+            "forced": 5
+          }
+        }
+      },
+      "special": [
+        {
+          "ply": 60,
+          "san": "Qxb7",
+          "type": "great",
+          "loss": 0,
+          "best": "d7b7",
+          "before": "+1.00",
+          "after": "+0.94",
+          "pv": [
+            "d7b7",
+            "g1g2",
+            "e7d5",
+            "d2d3"
+          ]
+        },
+        {
+          "ply": 100,
+          "san": "Rxg1",
+          "type": "great",
+          "loss": 0,
+          "best": "c1g1",
+          "before": "+0.77",
+          "after": "+0.61",
+          "pv": [
+            "c1g1",
+            "g3g1",
+            "h8g8",
+            "e5f6"
+          ]
+        },
+        {
+          "ply": 101,
+          "san": "Qxg1",
+          "type": "great",
+          "loss": 4,
+          "best": "g3g1",
+          "before": "+0.61",
+          "after": "+0.57",
+          "pv": [
+            "g3g1",
+            "a7a6",
+            "g1g3",
+            "a6a5"
+          ]
+        },
+        {
+          "ply": 109,
+          "san": "Be4+",
+          "type": "miss",
+          "loss": 425,
+          "best": "g6f7",
+          "before": "+5.06",
+          "after": "+0.81",
+          "pv": [
+            "g6f7",
+            "d5c6",
+            "h3e6",
+            "c6b7"
+          ]
+        },
+        {
+          "ply": 112,
+          "san": "Kxe4",
+          "type": "great",
+          "loss": 17,
+          "best": "d5e4",
+          "before": "+0.34",
+          "after": "+0.51",
+          "pv": [
+            "d5e4",
+            "h3g4",
+            "e4d3",
+            "g4f3"
+          ]
+        },
+        {
+          "ply": 119,
+          "san": "Kxf3",
+          "type": "great",
+          "loss": 0,
+          "best": "g4f3",
+          "before": "+0.32",
+          "after": "+0.35",
+          "pv": [
+            "g4f3",
+            "g7g6"
+          ]
+        },
+        {
+          "ply": 128,
+          "san": "Kxd4",
+          "type": "great",
+          "loss": 13,
+          "best": "d3d4",
+          "before": "+0.65",
+          "after": "+0.78",
+          "pv": [
+            "d3d4",
+            "d6f8",
+            "d4c4",
+            "a3a4"
+          ]
+        }
+      ],
+      "lastScore": "0.00"
+    }
+  ],
+  "cancellation": {
+    "cancelled": true,
+    "partialPositions": 3,
+    "completed": true,
+    "unexpectedSearch": false
+  },
+  "workers": {
+    "created": 807,
+    "active": 0,
+    "peak": 1,
+    "terminated": 807
+  },
+  "seconds": 87
+}

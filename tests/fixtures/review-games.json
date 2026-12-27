@@ -1,0 +1,93 @@
+[
+  {
+    "id": "short-mate",
+    "source": "https://www.pgnmentor.com/events/London1851.pgn",
+    "pgn": "[Event \"London\"]\n[Site \"London\"]\n[Date \"1851.??.??\"]\n[Round \"1\"]\n[White \"Staunton, Howard\"]\n[Black \"Brodie\"]\n[Result \"1-0\"]\n[ECO \"C44\"]\n\n1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 Bb4+ 5. c3 dxc3 6. O-O Qf6 7. e5 Qe7 8. a3 cxb2 9. Bxb2 Bc5 10. Nc3 d6 11. Nd5 Qd8 12. exd6 Bxd6 13. Bxg7 Bg4 14. Re1+ Nge7 15. Nf6# 1-0",
+    "white": "Staunton, Howard",
+    "black": "Brodie",
+    "plies": 29,
+    "result": "1-0",
+    "terminal": "checkmate",
+    "castling": 1,
+    "enPassant": 0,
+    "promotions": 0
+  },
+  {
+    "id": "short-decisive",
+    "source": "https://www.pgnmentor.com/events/London1851.pgn",
+    "pgn": "[Event \"London m5\"]\n[Site \"London\"]\n[Date \"1851.??.??\"]\n[Round \"5\"]\n[White \"Williams, Elijah\"]\n[Black \"Loewenthal, Johann Jacob\"]\n[Result \"0-1\"]\n[ECO \"C30\"]\n\n1. e4 d6 2. f4 e5 3. Nf3 Bg4 4. Bc4 Nf6 5. fxe5 Bxf3 6. Qxf3 dxe5 7. Qb3 Bc5 8. Bxf7+ Ke7 9. Qe6+ Kf8 10. Rf1 Nc6 11. c3 Qe7 12. d3 Qxf7 0-1",
+    "white": "Williams, Elijah",
+    "black": "Loewenthal, Johann Jacob",
+    "plies": 24,
+    "result": "0-1",
+    "terminal": "nonterminal",
+    "castling": 0,
+    "enPassant": 0,
+    "promotions": 0
+  },
+  {
+    "id": "medium-special",
+    "source": "https://www.pgnmentor.com/events/London1851.pgn",
+    "pgn": "[Event \"London\"]\n[Site \"London\"]\n[Date \"1851.??.??\"]\n[Round \"4\"]\n[White \"Szen, Jozsef\"]\n[Black \"Horwitz, Bernhard\"]\n[Result \"1-0\"]\n[ECO \"C65\"]\n\n1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. O-O Be7 5. d4 Nxd4 6. Nxd4 exd4 7. e5 Nd5 8. Qxd4 Nb6 9. a4 c6 10. Bd3 Nd5 11. Nc3 Nxc3 12. Qxc3 O-O 13. Bf4 f5 14. Rad1 a5 15. Bc4+ Kh8 16. Rd3 Bb4 17. Qd4 Qe7 18. Rg3 b6 19. Qxb6 Bc5 20. Qb3 Ba6 21. Bxa6 Rxa6 22. Qc3 Bb4 23. Qc4 Raa8 24. c3 Bc5 25. Rd1 Rab8 26. Rd2 h6 27. Re2 Rfe8 28. Rd2 d5 29. exd6 Qe1+ 30. Qf1 g5 31. d7 Qxf1+ 32. Kxf1 gxf4 33. dxe8=Q+ Rxe8 34. Rg6 f3 35. Rxh6+ Kg7 36. Rxc6 Be7 37. Rd7 Kf8 38. Re6 1-0",
+    "white": "Szen, Jozsef",
+    "black": "Horwitz, Bernhard",
+    "plies": 75,
+    "result": "1-0",
+    "terminal": "nonterminal",
+    "castling": 2,
+    "enPassant": 1,
+    "promotions": 1
+  },
+  {
+    "id": "long-promotion",
+    "source": "https://www.pgnmentor.com/events/WorldChamp1927.pgn",
+    "pgn": "[Event \"World Championship 13th\"]\n[Site \"Buenos Aires\"]\n[Date \"1927.??.??\"]\n[Round \"11\"]\n[White \"Capablanca, Jose Raul\"]\n[Black \"Alekhine, Alexander\"]\n[Result \"0-1\"]\n[ECO \"D52\"]\n\n1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Nbd7 5. e3 c6 6. Nf3 Qa5 7. Nd2 Bb4 8. Qc2 dxc4 9. Bxf6 Nxf6 10. Nxc4 Qc7 11. a3 Be7 12. Be2 O-O 13. O-O Bd7 14. b4 b6 15. Bf3 Rac8 16. Rfd1 Rfd8 17. Rac1 Be8 18. g3 Nd5 19. Nb2 Qb8 20. Nd3 Bg5 21. Rb1 Qb7 22. e4 Nxc3 23. Qxc3 Qe7 24. h4 Bh6 25. Ne5 g6 26. Ng4 Bg7 27. e5 h5 28. Ne3 c5 29. bxc5 bxc5 30. d5 exd5 31. Nxd5 Qe6 32. Nf6+ Bxf6 33. exf6 Rxd1+ 34. Rxd1 Bc6 35. Re1 Qf5 36. Re3 c4 37. a4 a5 38. Bg2 Bxg2 39. Kxg2 Qd5+ 40. Kh2 Qf5 41. Rf3 Qc5 42. Rf4 Kh7 43. Rd4 Qc6 44. Qxa5 c3 45. Qa7 Kg8 46. Qe7 Qb6 47. Qd7 Qc5 48. Re4 Qxf2+ 49. Kh3 Qf1+ 50. Kh2 Qf2+ 51. Kh3 Rf8 52. Qc6 Qf1+ 53. Kh2 Qf2+ 54. Kh3 Qf1+ 55. Kh2 Kh7 56. Qc4 Qf2+ 57. Kh3 Qg1 58. Re2 Qf1+ 59. Kh2 Qxf6 60. a5 Rd8 61. a6 Qf1 62. Qe4 Rd2 63. Rxd2 cxd2 64. a7 d1=Q 65. a8=Q Qg1+ 66. Kh3 Qdf1+ 0-1",
+    "white": "Capablanca, Jose Raul",
+    "black": "Alekhine, Alexander",
+    "plies": 132,
+    "result": "0-1",
+    "terminal": "nonterminal",
+    "castling": 2,
+    "enPassant": 0,
+    "promotions": 2
+  },
+  {
+    "id": "long-draw",
+    "source": "https://www.pgnmentor.com/events/WorldChamp1927.pgn",
+    "pgn": "[Event \"World Championship 13th\"]\n[Site \"Buenos Aires\"]\n[Date \"1927.??.??\"]\n[Round \"22\"]\n[White \"Alekhine, Alexander\"]\n[Black \"Capablanca, Jose Raul\"]\n[Result \"1/2-1/2\"]\n[ECO \"D67\"]\n\n1. d4 Nf6 2. c4 e6 3. Nc3 d5 4. Bg5 Nbd7 5. e3 Be7 6. Nf3 O-O 7. Rc1 c6 8. Bd3 dxc4 9. Bxc4 Nd5 10. Bxe7 Qxe7 11. Ne4 N5f6 12. Ng3 Qb4+ 13. Qd2 Qxd2+ 14. Kxd2 Rd8 15. Rhd1 b6 16. e4 Bb7 17. e5 Ne8 18. Ke3 Kf8 19. Ng5 h6 20. N5e4 Ke7 21. f4 f5 22. Nc3 Nc7 23. Nge2 g5 24. h4 g4 25. Ng3 a5 26. Bb3 Rac8 27. a3 Rf8 28. Rd2 Ba8 29. Rdc2 c5 30. dxc5 Nxc5 31. Na4 N7a6 32. Bxe6 Kxe6 33. Nxb6 Rb8 34. Nxa8 Rb3+ 35. Rc3 Rxc3+ 36. bxc3 Rxa8 37. Rd1 Rf8 38. Rd6+ Ke7 39. Rxh6 Nc7 40. Rh7+ Kd8 41. c4 N7e6 42. Ra7 Nc7 43. Rxa5 N5e6 44. h5 Kd7 45. h6 Nxf4 46. Kxf4 Ne6+ 47. Ke3 f4+ 48. Kf2 fxg3+ 49. Kxg3 Rh8 50. Rd5+ Ke7 51. c5 Rxh6 52. c6 Nf8 53. Rc5 Kd8 54. Kxg4 Rg6+ 55. Kf3 Kc7 56. g4 Ne6 57. Rd5 Nd8 58. Rc5 Ne6 59. Rd5 Nf8 60. Ra5 Rxc6 61. Ke4 Rc1 62. Ra7+ Kc6 63. Ra6+ Kd7 64. Ra7+ Ke6 65. Ra6+ Ke7 66. a4 Nd7 67. Rh6 Re1+ 68. Kd4 Nxe5 69. a5 Nxg4 70. Rh7+ Kd6 71. a6 Ra1 72. a7 Nf6 73. Rb7 Nd7 74. Rb2 Rxa7 75. Rd2 Nc5 76. Kc4+ Kc6 77. Rh2 Ra4+ 78. Kc3 Rg4 79. Kd2 Rg3 80. Rh5 Kb5 81. Ke2 Kc4 82. Rh4+ Kc3 83. Kf2 Rd3 84. Rf4 Kd2 85. Kg2 Rd5 86. Kf3 Kd3 1/2-1/2",
+    "white": "Alekhine, Alexander",
+    "black": "Capablanca, Jose Raul",
+    "plies": 172,
+    "result": "1/2-1/2",
+    "terminal": "nonterminal",
+    "castling": 1,
+    "enPassant": 0,
+    "promotions": 0
+  },
+  {
+    "id": "repetition",
+    "source": "https://www.pgnmentor.com/events/WorldChamp1894.pgn",
+    "pgn": "[Event \"World Championship 5th\"]\n[Site \"USA/CAN\"]\n[Date \"1894.??.??\"]\n[Round \"12\"]\n[White \"Steinitz, William\"]\n[Black \"Lasker, Emanuel\"]\n[Result \"1/2-1/2\"]\n[ECO \"D60\"]\n\n1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. Nf3 O-O 6. e3 Nbd7 7. c5 c6 8. Bd3 h6 9. Bh4 e5 10. dxe5 Ne4 11. Bxe4 Bxh4 12. Bc2 Nxc5 13. Qd4 Be7 14. O-O-O a5 15. h4 b5 16. Ne2 b4 17. g4 b3 18. axb3 Rb8 19. Qc3 Bxg4 20. Nfd4 Qb6 21. f3 Bd7 22. Nf4 Qb4 23. Rdg1 Qxc3 24. bxc3 Rfc8 25. Nh5 g6 26. Nf4 Bf8 27. Nfe2 Bg7 28. h5 g5 29. f4 Ne4 30. Rg2 c5 31. Nf3 c4 32. bxc4 Rxc4 33. Nd2 Nxd2 34. Kxd2 f6 35. exf6 Bxf6 36. fxg5 Bxg5 37. Rb1 Rxb1 38. Bxb1 Kf8 39. Nd4 Ke7 40. Ba2 Rc5 41. Kd3 Kd6 42. Rb2 Bg4 43. Rb6+ Kc7 44. Ra6 Kb7 45. Rd6 Kc7 46. Ra6 Kb7 47. Rd6 Kc7 48. Ra6 Kb7 1/2-1/2",
+    "white": "Steinitz, William",
+    "black": "Lasker, Emanuel",
+    "plies": 96,
+    "result": "1/2-1/2",
+    "terminal": "repetition",
+    "castling": 2,
+    "enPassant": 0,
+    "promotions": 0
+  },
+  {
+    "id": "stalemate",
+    "source": "https://www.pgnmentor.com/events/WorldChamp1978.pgn",
+    "pgn": "[Event \"World Championship 29th\"]\n[Site \"Baguio City\"]\n[Date \"1978.??.??\"]\n[Round \"5\"]\n[White \"Kortschnoj, Viktor\"]\n[Black \"Karpov, Anatoly\"]\n[Result \"1/2-1/2\"]\n[WhiteElo \"2665\"]\n[BlackElo \"2725\"]\n[ECO \"E42\"]\n\n1. c4 Nf6 2. d4 e6 3. Nc3 Bb4 4. e3 c5 5. Ne2 d5 6. a3 Bxc3+ 7. Nxc3 cxd4 8. exd4 dxc4 9. Bxc4 Nc6 10. Be3 O-O 11. O-O b6 12. Qd3 Bb7 13. Rad1 h6 14. f3 Ne7 15. Bf2 Nfd5 16. Ba2 Nf4 17. Qd2 Nfg6 18. Bb1 Qd7 19. h4 Rfd8 20. h5 Nf8 21. Bh4 f6 22. Ne4 Nd5 23. g4 Rac8 24. Bg3 Ba6 25. Rfe1 Rc6 26. Rc1 Ne7 27. Rxc6 Qxc6 28. Ba2 Qd7 29. Nd6 Bb7 30. Nxb7 Qxb7 31. Qe3 Kh8 32. Rc1 Nd5 33. Qe4 Qd7 34. Bb1 Qb5 35. b4 Qd7 36. Qd3 Qe7 37. Kf2 f5 38. gxf5 exf5 39. Re1 Qf6 40. Be5 Qh4+ 41. Bg3 Qf6 42. Rh1 Nh7 43. Be5 Qg5 44. Qxf5 Qd2+ 45. Kg3 Nhf6 46. Rg1 Re8 47. Be4 Ne7 48. Qh3 Rc8 49. Kh4 Rc1 50. Qg3 Rxg1 51. Qxg1 Kg8 52. Qg3 Kf7 53. Bg6+ Ke6 54. Qh3+ Kd5 55. Be4+ Nxe4 56. fxe4+ Kxe4 57. Qg4+ Kd3 58. Qf3+ Qe3 59. Kg4 Qxf3+ 60. Kxf3 g6 61. Bd6 Nf5 62. Kf4 Nh4 63. Kg4 gxh5+ 64. Kxh4 Kxd4 65. Bb8 a5 66. Bd6 Kc4 67. Kxh5 a4 68. Kxh6 Kb3 69. b5 Kc4 70. Kg5 Kxb5 71. Kf5 Ka6 72. Ke6 Ka7 73. Kd7 Kb7 74. Be7 Ka7 75. Kc7 Ka8 76. Bd6 Ka7 77. Kc8 Ka6 78. Kb8 b5 79. Bb4 Kb6 80. Kc8 Kc6 81. Kd8 Kd5 82. Ke7 Ke5 83. Kf7 Kd5 84. Kf6 Kd4 85. Ke6 Ke4 86. Bf8 Kd4 87. Kd6 Ke4 88. Bg7 Kf4 89. Ke6 Kf3 90. Ke5 Kg4 91. Bf6 Kh5 92. Kf5 Kh6 93. Bd4 Kh7 94. Kf6 Kh6 95. Be3+ Kh5 96. Kf5 Kh4 97. Bd2 Kg3 98. Bg5 Kf3 99. Bf4 Kg2 100. Bd6 Kf3 101. Bh2 Kg2 102. Bc7 Kf3 103. Bd6 Ke3 104. Ke5 Kf3 105. Kd5 Kg4 106. Kc5 Kf5 107. Kxb5 Ke6 108. Kc6 Kf6 109. Kd7 Kg7 110. Be7 Kg8 111. Ke6 Kg7 112. Bc5 Kg8 113. Kf6 Kh7 114. Kf7 Kh8 115. Bd4+ Kh7 116. Bb2 Kh6 117. Kg8 Kg6 118. Bg7 Kf5 119. Kf7 Kg5 120. Bb2 Kh6 121. Bc1+ Kh7 122. Bd2 Kh8 123. Bc3+ Kh7 124. Bg7 1/2-1/2",
+    "white": "Kortschnoj, Viktor",
+    "black": "Karpov, Anatoly",
+    "plies": 247,
+    "result": "1/2-1/2",
+    "terminal": "stalemate",
+    "castling": 2,
+    "enPassant": 0,
+    "promotions": 0
+  }
+]

@@ -1,0 +1,17 @@
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2025.03.12"]
+[Round "-"]
+[White "ExampleWhite"]
+[Black "ExampleBlack"]
+[Result "1-0"]
+[WhiteElo "1520"]
+[BlackElo "1498"]
+[TimeControl "600"]
+[Termination "ExampleWhite won by resignation"]
+[ECO "B90"]
+
+1. e4 {[%clk 0:09:58.2]} 1... c5 {[%clk 0:09:56.4]}
+2. Nf3 (2. Nc3 d6) 2... d6 3. d4 cxd4 4. Nxd4 Nf6
+5. Nc3 a6 6. Bg5 e6 7. f4 Be7 8. Qf3 Qc7
+9. O-O-O Nbd7 10. Bd3 b5 1-0

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { initialWorkspace, loadWorkspace, updateWorkspace } from './store'
 import { WorkspaceContext } from './workspaceStateContext'
+import { createGameRecord } from './gameRecords'
 
 export function WorkspaceProvider({ children }) {
   const [workspace, setWorkspace] = useState(initialWorkspace)
@@ -44,20 +45,21 @@ export function WorkspaceProvider({ children }) {
     }
   }, [])
 
-  const mutate = useCallback(update => {
+  const mutate = useCallback((update, requirePersistence = false) => {
     queue.current = queue.current.then(async () => {
       if (persistent.current) {
         try {
           const next = await updateWorkspace(update)
           setWorkspace(next)
           try { channel.current?.postMessage('updated') } catch { /* Other tabs refresh on focus. */ }
-          return
+          return true
         } catch {
           persistent.current = false
           setStorageError('Could not save locally. Changes will last for this session.')
         }
       }
-      setWorkspace(update)
+      if (!requirePersistence) setWorkspace(update)
+      return false
     })
     return queue.current
   }, [])
@@ -69,15 +71,17 @@ export function WorkspaceProvider({ children }) {
     const date = new Date().toISOString()
     mutate(w => ({ ...w, attempts: [...w.attempts, { ...attempt, date }] }))
   }
-  const recordGame = useCallback(game => {
-    const date = new Date().toISOString()
-    const id = crypto.randomUUID()
-    return mutate(w => ({ ...w, games: [{ ...game, id, date }, ...w.games].slice(0, 100) })).then(() => id)
+  const recordGames = useCallback(async games => {
+    const records = games.map(game => createGameRecord(game))
+    const persisted = await mutate(w => ({ ...w, games: [...records, ...w.games] }), games.some(g => g.source === 'import'))
+    if (!persisted && games.some(g => g.source === 'import')) throw new Error('Local storage is unavailable. Imported games could not be saved.')
+    return records
   }, [mutate])
+  const recordGame = useCallback(async game => (await recordGames([game]))[0].id, [recordGames])
   function updateSettings(settings) {
     mutate(w => ({ ...w, settings: { ...w.settings, ...settings } }))
   }
-  return <WorkspaceContext.Provider value={{ ...workspace, ready, completeLesson, recordAttempt, recordGame, updateSettings }}>
+  return <WorkspaceContext.Provider value={{ ...workspace, ready, completeLesson, recordAttempt, recordGame, recordGames, updateSettings }}>
     {storageError && <div role="alert" style={{ padding: '10px 16px', background: '#47331d', color: '#ffdf9b' }}>{storageError}</div>}
     {ready ? children : <div role="status" style={{ padding: 32 }}>Loading workspace…</div>}
   </WorkspaceContext.Provider>

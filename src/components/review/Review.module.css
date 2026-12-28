@@ -1,5 +1,47 @@
 .layout { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(290px, .85fr); gap: 18px; align-items: start; }
+.layout { height: 100%; flex: 1 1 auto; min-height: 0; grid-template-columns: minmax(0, 1fr) minmax(300px, 365px); gap: 16px; overflow: hidden; align-items: stretch; }
 .column { display: grid; gap: 16px; min-width: 0; }
+.layout > .column:first-child { min-height: 0; min-width: 0; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 8px; padding: 0 4px 0 0; }
+.positionArea { min-height: 0; min-width: 0; height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(190px, 245px); grid-template-rows: minmax(0, 1fr); gap: 10px; align-items: center; }
+.positionArea > .card:first-child { min-width: 0; min-height: 0; height: 100%; padding: 8px 10px; display: flex; flex-direction: column; }
+.positionArea .boardRow { flex: 0 1 auto; height: auto; max-height: calc(100dvh - 300px); width: min(calc(100% - 43px), calc(100dvh - 300px)); max-width: 100%; aspect-ratio: 1 / 1; }
+.positionArea .moveReview { align-self: center; min-height: 0; width: 100%; padding: 12px; }
+.layout > .column:first-child > .boardFooter { grid-column: 1; grid-row: 2; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 8px; align-items: stretch; }
+.variationCard { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px 14px; }
+.variationCard p { color: var(--muted); overflow-wrap: anywhere; }
+.layout > .column:first-child > .card:first-child { align-self: stretch; }
+.boardFooter { min-height: 0; }
+.boardControls { padding: 9px; min-width: 0; }
+.boardControls .toolbar { margin-top: 3px; gap: 5px; }
+.boardControls .control { padding: 7px 8px; }
+.boardControls .note { margin-top: 0; }
+.engineInline { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 11px; }
+.engineInline .control { padding: 5px 7px; }
+.moveReview { min-width: 0; padding: 12px 14px; }
+.moveReview .detail { gap: 7px; }
+.moveReview .detailBlock { display: grid; gap: 3px; border-top: 1px solid var(--border); padding-top: 6px; }
+.moveReview .toolbar { margin-top: 2px; }
+.underBoardAnalysis { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--border); font-size: 12px; }
+.underBoardAnalysis > div { min-width: 0; flex: 1 1 240px; }
+.underBoardAnalysis p { color: var(--muted); overflow-wrap: anywhere; }
+.underBoardAnalysis > a { flex: 0 0 auto; }
+.layout > .column:last-child { min-height: 0; height: 100%; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #34465e transparent; padding: 4px 5px 18px 0; }
+.layout > .column::-webkit-scrollbar { width: 6px; }
+.layout > .column::-webkit-scrollbar-thumb { background: #34465e; border-radius: 6px; }
+.boardRow { width: auto; max-width: calc(100% - 43px); height: calc(100% - 50px); max-height: calc(100dvh - 220px); min-width: 0; aspect-ratio: 1 / 1; margin-inline: auto; }
+.boardWrap { aspect-ratio: 1 / 1; height: 100%; }
+.moveReview { min-height: 0; overflow: hidden; padding: 9px 12px; }
+.moveReview .cardHeader { margin-bottom: 5px; }
+.moveReview .cardHeader h2 { font-size: 16px; }
+.moveReview .detail { display: flex; flex-direction: row; flex-wrap: wrap; align-items: flex-start; gap: 4px 12px; }
+.moveReview .detail > h3 { flex: 1 1 100%; }
+.moveReview .detail > p { flex: 1 1 100%; margin: 0; }
+.moveReview .detailBlock { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 3px 8px; flex: 1 1 100%; min-width: 0; padding-top: 4px; }
+.moveReview .detailBlock p { margin: 0; }
+.moveReview .detailBlock:last-of-type { flex-basis: 100%; }
+.moveReview .detail > a { flex: 0 0 auto; }
+.moveReview .detail p { font-size: 12px; }
+.moveReview .toolbar { margin-top: 5px; }
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: clamp(14px, 2vw, 22px); min-width: 0; }
 .cardHeader { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
 .cardHeader h2 { font-size: 19px; }
@@ -50,6 +92,28 @@
 .progress progress { width: 100%; accent-color: var(--primary); }
 .error { color: #ff9b9b; }
 .settings { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 16px; color: var(--muted); font-size: 14px; }
+.settings { flex: 0 0 auto; margin: 0 0 4px; }
+.loadingReview { display: grid; gap: 8px; padding: 4px; }
+.reviewTitle { flex: 0 0 auto; }
+.reviewTitle :global(.heading) { margin-bottom: 4px; gap: 8px; }
+.reviewTitle :global(.heading h1) { font-size: 25px; line-height: 1.1; }
+.reviewTitle :global(.heading p) { font-size: 13px; margin-top: 2px; }
+/* Keep the workspace's available height for the board and its paired control row. */
+.layout + * { min-height: 0; }
 .settings select { background: var(--surface-raised); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 7px; }
-@media (max-width: 1050px) { .layout { grid-template-columns: minmax(0,1fr); } .phaseGrid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+@media (max-width: 1050px) {
+  .layout { grid-template-columns: minmax(0, 1fr) minmax(290px, 36vw); gap: 12px; }
+  .boardRow { width: min(100%, calc(100dvh - 350px)); }
+  .phaseGrid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (max-width: 800px) {
+  .layout { height: auto; min-height: 0; overflow: visible; grid-template-columns: minmax(0, 1fr); }
+  .layout > .column:first-child { height: auto; overflow: visible; display: grid; grid-template-columns: minmax(0,1fr); grid-template-rows: auto auto; }
+  .positionArea { grid-template-columns: minmax(0,1fr); }
+  .layout > .column:last-child { height: auto; overflow: visible; }
+  .layout > .column:first-child > .boardFooter { grid-template-columns: minmax(0,1fr); }
+  .layout > .column:first-child > .card:first-child { height: auto; }
+  .layout > .column:first-child > .card:first-child { position: relative; }
+  .boardRow { width: min(100%, calc(100vw - 80px), calc(100dvh - 240px)); height: auto; }
+}
 @media (max-width: 520px) { .card { padding: 12px; } .boardRow { grid-template-columns: 25px minmax(0,1fr); gap: 5px; } .evalNumber { font-size: 8px; } .phaseGrid { grid-template-columns: 1fr; } .accuracyGrid { gap: 6px; } .badge b { width: 20px; height: 20px; font-size: 11px; } .graphControl { flex-wrap: wrap; } }

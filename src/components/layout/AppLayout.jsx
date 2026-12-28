@@ -47,9 +47,10 @@ export default function AppLayout() {
   const { settings } = useWorkspace()
   const [today] = useState(() => new Date())
   const { pathname } = useLocation()
-  const current = pathname.startsWith('/review/') ? 'Game Review' : pathname === '/games' ? 'Game history' : [...navigation, settingsNavigation].find(item => item.path === pathname || (item.path !== '/' && pathname.startsWith(item.path + '/')))?.label ?? 'Page'
+  const current = pathname.startsWith('/review/') ? 'Game Review' : pathname === '/games' ? 'Game history' : pathname === '/import' ? 'Import Game' : [...navigation, settingsNavigation].find(item => item.path === pathname || (item.path !== '/' && pathname.startsWith(item.path + '/')))?.label ?? 'Page'
   const date = new Intl.DateTimeFormat('en', { weekday: 'short', month: 'short', day: 'numeric' }).format(today)
-  return <div className={styles.shell} data-density={settings.compact ? 'compact' : 'comfortable'}>
+  const isReview = pathname.startsWith('/review/')
+  return <div className={`${styles.shell} ${isReview ? styles.reviewShell : ''}`} data-density={settings.compact ? 'compact' : 'comfortable'}>
     {menuOpen && <button className={styles.backdrop} aria-label="Close navigation" onClick={() => setMenuOpen(false)} />}
     <aside ref={sidebar} id="workspace-navigation" role={menuOpen ? 'dialog' : undefined} aria-modal={menuOpen || undefined} aria-label={menuOpen ? 'Workspace navigation' : undefined} className={`${styles.sidebar} ${menuOpen ? styles.open : ''}`}>
       <div className={styles.brand}>
@@ -69,15 +70,15 @@ export default function AppLayout() {
         </div>
       </div>
     </aside>
-    <div className={styles.main}>
-      <header className={styles.topbar}>
+    <div className={`${styles.main} ${isReview ? styles.reviewMain : ''}`}>
+      {!isReview && <header className={styles.topbar}>
         <div className={styles.breadcrumb}>
           <button ref={menuButton} aria-expanded={menuOpen} aria-controls="workspace-navigation" className={styles.menu} onClick={() => setMenuOpen(true)} aria-label="Open navigation"><Menu size={22} /></button>
           <span>Workspace</span><span className={styles.slash}>/</span><strong>{current}</strong>
         </div>
         <div className={styles.date}><CalendarDays size={16} /><span>{date}</span></div>
-      </header>
-      <main className={styles.content}><Outlet /></main>
+      </header>}
+      <main className={`${styles.content} ${isReview ? styles.reviewContent : ''}`}><Outlet /></main>
     </div>
   </div>
 }

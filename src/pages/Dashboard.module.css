@@ -31,7 +31,7 @@
 .ringFill { stroke: var(--primary); stroke-linecap: round; }
 .ring strong { font-size: 15px; color: #b9d2fa; }
 .actions, .recent { margin-top: 29px; }
-.actionGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.actionGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
 .actionCard { position: relative; display: flex; flex-direction: column; align-items: flex-start; padding: 17px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); transition: transform var(--transition), border-color var(--transition), background var(--transition); }
 .actionCard:hover { transform: translateY(-2px); border-color: #44628a; background: #172338; }
 .actionIcon { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px; margin-bottom: 13px; }
@@ -49,6 +49,8 @@
 .emptyGames p, .gameRow span { color: var(--muted); font-size: 13px; }
 .gameRow + .gameRow { border-top: 1px solid var(--border); margin-top: 12px; padding-top: 12px; }
 .gameRow span { margin-left: auto; }
+.gameRow { flex-wrap: wrap; }
+.gameRow strong { min-width: 0; overflow-wrap: anywhere; }
 .srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (max-width: 1150px) {
   .heroContent { width: 65%; }

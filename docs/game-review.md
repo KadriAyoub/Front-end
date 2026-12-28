@@ -6,7 +6,7 @@ Finish a practice game by checkmate, draw or resignation, then select **Review G
 
 Stockfish runs in the existing browser worker. A review reuses one worker for sequential positions and terminates it on completion, cancellation or failure. The default depth is 10, with 8, 12 and 15 available. Analysis evaluates the initial position and every subsequent position, using two principal variations where available. Checkmate and draws use the rules engine’s terminal result. Resignation uses the recorded result while the final board position receives its own engine evaluation. PGNs with no recorded result are clearly marked as incomplete and can be analyzed through the available moves. Invalid or empty PGNs produce an error.
 
-The review can be canceled and resumed. Completed positions are checkpointed in IndexedDB. A complete review is reused for the same game, PGN, engine version, depth and review version. The database migration assigns IDs to older saved games. The existing browser-local workspace and its 100-game history limit remain in place. Clearing site data removes games and reviews. Older cached reviews can remain after a game falls outside the history limit.
+The review can be canceled and resumed. Completed positions are checkpointed in IndexedDB. A complete review is reused for the same game, PGN, engine version, depth and review version. The database migration assigns IDs to older saved games. The browser-local workspace retains imported and practice games without a fixed history limit. Clearing site data removes games and reviews. See [PGN import](pgn-import.md) for external game ingestion.
 
 ## Data and scoring
 

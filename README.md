@@ -60,6 +60,7 @@ docs/               Architecture and public-platform roadmap
 ```
 
 See [Game Review](docs/game-review.md) for scoring, caching and interaction details.
+See [PGN import](docs/pgn-import.md) for the import workflow and acceptance tests.
 
 ## Engine and data
 

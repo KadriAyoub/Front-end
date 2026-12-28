@@ -61,7 +61,7 @@ export default function Analysis() {
     } catch { setInputError(`Invalid ${format.toUpperCase()}. Check the notation and try again.`) }
   }
   return <>
-    <PageHeading title="Position analysis" description="Explore variations with the local Stockfish engine." />
+    <PageHeading title="Position analysis" description="Explore variations with the local Stockfish engine."><ButtonLink to="/import" secondary>Import Game</ButtonLink></PageHeading>
     <div className={styles.split}>
       <div className={styles.stack}>
         <Panel className={styles.boardPanel}><div className={styles.boardArea}>

@@ -54,7 +54,7 @@ function Control({ children, ...props }) {
 function moveLabel(move) {
   return `${move.number}${move.mover === 'w' ? '.' : '...'} ${move.san}`
 }
-function ReviewSession({ model, depth }) {
+function ReviewSession({ model, depth, header }) {
   const analysis = useReviewAnalysis(model, depth)
   const review = analysis.review
   const [cursor, setCursor] = useState(1)
@@ -82,7 +82,7 @@ function ReviewSession({ model, depth }) {
     window.addEventListener('keydown', keydown)
     return () => window.removeEventListener('keydown', keydown)
   }, [review, total])
-  if (!review) return <section className={styles.card}>
+  if (!review) return <div className={styles.loadingReview}>{header}<section className={styles.card}>
     <div className={styles.progress} role="status">
       <h2>{analysis.status === 'error' ? 'Analysis could not finish' : analysis.status === 'paused' ? 'Analysis paused' : 'Analyzing game with Stockfish'}</h2>
       {analysis.status === 'error' ? <p className={styles.error}>{analysis.error}</p> :
@@ -94,7 +94,7 @@ function ReviewSession({ model, depth }) {
         <Control onClick={analysis.resume}><RotateCcw size={16} /> Resume analysis</Control> :
         <Control onClick={analysis.cancel}>Cancel analysis</Control>}
     </div>
-  </section>
+  </section></div>
 
   const previewMove = preview ? review.moves[preview.index - 1] : null
   const variation = preview?.kind === 'variation' && previewMove ? continuationPosition(previewMove.before, previewMove.pv, preview.step) : null
@@ -121,6 +121,7 @@ function ReviewSession({ model, depth }) {
   const next = adjacentMoment(review.keyMoments, cursor, 1)
   return <div className={styles.layout}>
     <div className={styles.column}>
+      <div className={styles.positionArea}>
       <section className={styles.card}>
         <div className={styles.cardHeader}><h2>{preview ? ({ best: 'Best move preview', variation: 'Engine continuation', retry: 'Find the best move' }[preview.kind]) : 'Game position'}</h2>
           <span>{preview ? moveLabel(previewMove) : cursor === 0 ? 'Starting position' : moveLabel(selected)}</span></div>
@@ -143,44 +144,49 @@ function ReviewSession({ model, depth }) {
           </div>
         </div>}
         {preview && <div className={styles.toolbar}><Control onClick={() => { setPreview(null); setFeedback(''); setRetryFen(null) }}>Return to game</Control></div>}
-        <div className={styles.toolbar}>
-          <Control aria-label="First position" onClick={() => navigate(0)} disabled={cursor === 0 && !preview}><ChevronsLeft size={17} /></Control>
-          <Control aria-label="Previous move" onClick={() => navigate(cursor - 1)} disabled={cursor === 0}><ChevronLeft size={17} /></Control>
-          <Control aria-label="Next move" onClick={() => navigate(cursor + 1)} disabled={cursor === total}><ChevronRight size={17} /></Control>
-          <Control aria-label="Last position" onClick={() => navigate(total)} disabled={cursor === total}><ChevronsRight size={17} /></Control>
-          <Control onClick={() => setOrientation(o => o === 'white' ? 'black' : 'white')}><FlipVertical2 size={16} /> Flip</Control>
-          <label className={styles.note}><input type="checkbox" checked={showBadge} onChange={e => setShowBadge(e.target.checked)} /> Board icons</label>
-        </div>
-        <div className={styles.toolbar}>
-          <Control disabled={previous === null} onClick={() => navigate(previous)}>Previous key moment</Control>
-          <Control disabled={next === null} onClick={() => navigate(next)}>Next key moment</Control>
-        </div>
       </section>
-      <EvaluationGraph positions={review.positions} moves={review.moves} cursor={cursor} onNavigate={navigate} />
-      <ReviewSummary review={review} />
-    </div>
-    <div className={styles.column}>
-      <MoveList moves={review.moves} cursor={cursor} onNavigate={navigate} />
-      <section className={styles.card}>
-        <div className={styles.cardHeader}><h2>Move review</h2></div>
+      <section className={`${styles.card} ${styles.moveReview}`}>
         {selected ? <div className={styles.detail}>
           <h3>{moveLabel(selected)} <ClassBadge type={selected.type} name /></h3>
           <p>Evaluation {formatReviewScore(selected.beforeScore)} → {formatReviewScore(selected.afterScore)} · Loss {Math.round(selected.loss)} cp</p>
-          <div className={styles.detailBlock}><strong>Played move</strong><p>{selected.played} {selected.explanation}</p>
-            {selected.reply && <p>{selected.reply}</p>}</div>
-          <div className={styles.detailBlock}><strong>Engine’s best move</strong>
-            <p>{selected.bestMove ? variationToSan(selected.before, [selected.bestMove])[0] || '—' : '—'}</p>
-            <div className={styles.toolbar}>
-              <Control disabled={!selected.bestMove} onClick={() => setPreview({ kind: 'best', index: cursor })}>Best move</Control>
-              <Control disabled={!selected.pv.length} onClick={() => setPreview({ kind: 'variation', index: cursor, step: 0 })}>Show continuation</Control>
-              {['mistake', 'miss', 'blunder'].includes(selected.type) && <Control disabled={!selected.bestMove}
-                onClick={() => { setRetryFen(null); setFeedback(''); setPreview({ kind: 'retry', index: cursor }) }}>Retry</Control>}
-            </div>
-          </div>
-          <div className={styles.detailBlock}><strong>Principal variation</strong><p>{variationToSan(selected.before, selected.pv).join(' ') || '—'}</p></div>
-          <Link className={styles.control} to={coachReviewUrl(selected)}>Ask teacher about this move</Link>
+          <div className={styles.detailBlock}><strong>Played move</strong><p>{selected.played} {selected.explanation}</p></div>
+          {['mistake', 'miss', 'blunder'].includes(selected.type) && <Control disabled={!selected.bestMove}
+            onClick={() => { setRetryFen(null); setFeedback(''); setPreview({ kind: 'retry', index: cursor }) }}>Retry</Control>}
         </div> : <p className={styles.note}>Select a move to see its analysis.</p>}
       </section>
+      </div>
+      <div className={styles.boardFooter}>
+        <section className={`${styles.card} ${styles.boardControls}`}>
+          <div className={styles.toolbar}>
+            <Control aria-label="First position" onClick={() => navigate(0)} disabled={cursor === 0 && !preview}><ChevronsLeft size={17} /></Control>
+            <Control aria-label="Previous move" onClick={() => navigate(cursor - 1)} disabled={cursor === 0}><ChevronLeft size={17} /></Control>
+            <Control aria-label="Next move" onClick={() => navigate(cursor + 1)} disabled={cursor === total}><ChevronRight size={17} /></Control>
+            <Control aria-label="Last position" onClick={() => navigate(total)} disabled={cursor === total}><ChevronsRight size={17} /></Control>
+            <Control onClick={() => setOrientation(o => o === 'white' ? 'black' : 'white')}><FlipVertical2 size={16} /> Flip</Control>
+            <label className={styles.note}><input type="checkbox" checked={showBadge} onChange={e => setShowBadge(e.target.checked)} /> Board icons</label>
+            {selected && <span className={styles.engineInline}>
+              <strong>Engine’s best move</strong> {selected.bestMove ? variationToSan(selected.before, [selected.bestMove])[0] || '—' : '—'}
+              <Control disabled={!selected.bestMove} onClick={() => setPreview({ kind: 'best', index: cursor })}>Best move</Control>
+              <Control disabled={!selected.pv.length} onClick={() => setPreview({ kind: 'variation', index: cursor, step: 0 })}>Show continuation</Control>
+            </span>}
+          </div>
+          <div className={styles.toolbar}>
+            <Control disabled={previous === null} onClick={() => navigate(previous)}>Previous key moment</Control>
+            <Control disabled={next === null} onClick={() => navigate(next)}>Next key moment</Control>
+          </div>
+        </section>
+        <section className={`${styles.card} ${styles.variationCard}`}>
+          <strong>Principal Variation</strong>
+          {selected && <p>{variationToSan(selected.before, selected.pv).join(' ') || '—'}</p>}
+          {selected && <Link className={styles.control} to={coachReviewUrl(selected)}>Ask teacher about this move</Link>}
+        </section>
+      </div>
+    </div>
+    <div className={styles.column}>
+      {header}
+      <EvaluationGraph positions={review.positions} moves={review.moves} cursor={cursor} onNavigate={navigate} />
+      <ReviewSummary review={review} />
+      <MoveList moves={review.moves} cursor={cursor} onNavigate={navigate} />
     </div>
   </div>
 }
@@ -193,17 +199,17 @@ export default function Review() {
     if (!game) return {}
     try { return { model: parseReviewGame(game) } } catch (error) { return { error: error.message } }
   }, [game])
-  return <>
-    <PageHeading title="Game Review" description="Explore the game with local Stockfish analysis." />
+  const header = <>
+    <div className={styles.reviewTitle}><PageHeading className="reviewHeading" title="Game Review" description={game?.source === 'import' && game.metadata ? `${game.metadata.white} vs ${game.metadata.black} · Imported game` : "Explore the game with local Stockfish analysis."} /></div>
     <div className={styles.settings}>
       <Link to="/games">Game history</Link>
       <label>Analysis depth <select value={depth} onChange={e => setDepth(Number(e.target.value))}>
         {DEPTHS.map(d => <option key={d} value={d}>{d}</option>)}
       </select></label>
     </div>
-    {!game ? <section className={styles.card}><h2>Game not found</h2><p>This game is not in your local history.</p><ButtonLink to="/games">Open game history</ButtonLink></section> :
+  </>
+  return !game ? <div className={styles.loadingReview}>{header}<section className={styles.card}><h2>Game not found</h2><p>This game is not in your local history.</p><ButtonLink to="/games">Open game history</ButtonLink></section></div> :
       parsed.error ? <section className={styles.card} role="alert"><h2>Unable to review game</h2><p>{parsed.error}</p></section> :
         <>{parsed.model.incomplete && <p className={styles.note} role="status">This PGN has no recorded result. Analysis covers the available moves.</p>}
-          <ReviewSession key={`${gameId}:${depth}`} model={parsed.model} depth={depth} /></>}
-  </>
+          <ReviewSession key={`${gameId}:${depth}`} model={parsed.model} depth={depth} header={header} /></>
 }

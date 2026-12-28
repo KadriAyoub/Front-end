@@ -7,8 +7,8 @@ export function ButtonLink({ to, children, secondary = false }) {
 export function Button({ children, secondary = false, className = '', ...props }) {
   return <button className={`${secondary ? styles.secondary : styles.primary} ${className}`} {...props}>{children}</button>
 }
-export function PageHeading({ title, description, children }) {
-  return <div className={styles.heading}><div><h1>{title}</h1>{description && <p>{description}</p>}</div>{children}</div>
+export function PageHeading({ title, description, children, className = '' }) {
+  return <div className={`${styles.heading} ${className}`}><div><h1>{title}</h1>{description && <p>{description}</p>}</div>{children}</div>
 }
 export function Panel({ children, className = '' }) {
   return <section className={`${styles.panel} ${className}`}>{children}</section>

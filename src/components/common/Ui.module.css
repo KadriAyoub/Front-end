@@ -4,6 +4,9 @@
 .secondary { background: #192536; color: #d7e4f5; border-color: #30415a; }
 .secondary:hover { background: #24344a; border-color: #496388; }
 .heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
+.heading.reviewHeading { margin-bottom: 3px; gap: 8px; }
+.heading.reviewHeading h1 { font-size: 25px; line-height: 1.1; }
+.heading.reviewHeading p { font-size: 13px; margin-top: 2px; }
 .heading h1 { font-size: clamp(28px, 3vw, 38px); font-weight: 720; line-height: 1.18; }
 .heading p { color: var(--muted); font-size: 15px; margin-top: 7px; }
 .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 23px; min-width: 0; }

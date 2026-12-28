@@ -22,4 +22,11 @@ if (process.env.NODE_ENV === 'production' && existsSync(resolve('dist'))) {
   app.get('/{*path}', (_req, res) => res.sendFile(resolve('dist/index.html')))
 }
 const port = Number(process.env.TEACHER_PORT || 3001)
-app.listen(port, process.env.TEACHER_HOST || '127.0.0.1', () => console.log(`Teacher server listening on port ${port}`))
+app.listen(port, process.env.TEACHER_HOST || '127.0.0.1', error => {
+  if (error) {
+    console.error(`Teacher server could not listen on port ${port}: ${error.message}`)
+    process.exitCode = 1
+    return
+  }
+  console.log(`Teacher server listening on port ${port}`)
+})

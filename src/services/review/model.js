@@ -2,6 +2,7 @@ import { Chess } from 'chess.js'
 import { bookName } from './openingBook.js'
 import { terminalScore } from './evaluation.js'
 import { classifyMove, classifications } from './classification.js'
+import { parsePgnGames } from '../pgn/parse.js'
 
 export const REVIEW_VERSION = 4
 export const ENGINE_VERSION = 'stockfish-19-lite-single'
@@ -19,12 +20,14 @@ function phase(game, number) {
 }
 export function parseReviewGame(record) {
   if (!record?.pgn?.trim()) throw new Error('This game has no PGN to review.')
-  const game = new Chess()
-  try { game.loadPgn(record.pgn, { strict: false }) }
-  catch { throw new Error('This game contains an invalid PGN.') }
-  const history = game.history({ verbose: true })
-  if (!history.length) throw new Error('This game contains no moves to review.')
-  const headers = game.getHeaders()
+  let parsed
+  try {
+    const games = parsePgnGames(record.pgn)
+    if (games.length !== 1) throw new Error('Expected one game.')
+    parsed = games[0]
+  } catch (error) { throw new Error(`This game contains an invalid PGN. ${error.message}`) }
+  const history = parsed.history
+  const headers = parsed.headers
   const initialFen = history[0].before
   const replay = new Chess(initialFen)
   const positions = [initialFen], moves = [], terminal = [null]
@@ -49,11 +52,11 @@ export function parseReviewGame(record) {
     // A continued PGN still needs engine analysis for those intermediate positions.
     terminal.push(moves.length === history.length ? terminalScore(replay) : null)
   }
-  const result = headers.Result || '*'
+  const result = parsed.result
   return {
     gameId: record.id, pgn: record.pgn, status: record.status, date: record.date,
     headers, result, initialFen, moves, positions, terminal,
-    incomplete: result === '*' && !replay.isGameOver() && !/resign|draw|wins/i.test(record.status || ''),
+    incomplete: record.completion === 'incomplete' || (!record.completion && !parsed.complete && !replay.isGameOver() && !/resign|draw|wins/i.test(record.status || '')),
   }
 }
 export function summarizeReview(model, positions) {

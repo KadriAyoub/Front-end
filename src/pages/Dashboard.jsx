@@ -1,14 +1,16 @@
-import { ArrowRight, BookOpen, ChevronRight, Flag, GraduationCap, MessageCircle, Play, ScanSearch, Target, Trophy, Zap } from 'lucide-react'
+import { ArrowRight, BookOpen, FileUp, ChevronRight, Flag, GraduationCap, MessageCircle, Play, ScanSearch, Target, Trophy, Zap } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { ButtonLink, Panel, PageHeading, SectionHeading } from '../components/common/Ui'
 import ChessBoard from '../components/chess/ChessBoard'
 import { courses, lessonCount } from '../data/courses'
 import { dailyPuzzle } from '../data/puzzles'
+import { gameDisplayName } from '../services/storage/gameRecords'
 import { useWorkspace } from '../services/storage/useWorkspace'
 import styles from './Dashboard.module.css'
 
 const actions = [
   { title: 'Play a game', description: 'Practice against the engine', icon: Play, path: '/play', color: 'blue' },
+  { title: 'Import Game', description: 'Review a PGN file or text', icon: FileUp, path: '/import', color: 'teal' },
   { title: 'Analyze a position', description: 'Explore moves and ideas', icon: ScanSearch, path: '/analysis', color: 'purple' },
   { title: 'Explore courses', description: 'Browse learning paths', icon: GraduationCap, path: '/learn', color: 'gold' },
   { title: 'Ask the teacher', description: 'Get a chess explanation', icon: MessageCircle, path: '/teacher', color: 'teal' },
@@ -75,7 +77,7 @@ export default function Dashboard() {
     <section className={styles.recent}>
       <SectionHeading title="Recent games" action={<Link className={styles.textLink} to="/games">Game history <ArrowRight size={16} /></Link>} />
       <Panel className={styles.recentPanel}>
-        {games.length ? games.slice(0, 3).map((game, i) => <div className={styles.gameRow} key={`${game.date}:${i}`}><Flag size={17} /><strong>{game.status}</strong><span>{new Date(game.date).toLocaleDateString()}</span>
+        {games.length ? games.slice(0, 3).map((game, i) => <div className={styles.gameRow} key={`${game.date}:${i}`}><Flag size={17} /><strong>{gameDisplayName(game)} {game.source === 'import' && <small>· Imported</small>}</strong><span>{new Date(game.date).toLocaleDateString()}</span>
             <Link className={styles.textLink} to={`/review/${game.id}`}>Review <ArrowRight size={15} /></Link></div>)
           : <div className={styles.emptyGames}><span><Trophy size={21} /></span><div><strong>No games recorded yet</strong><p>Finish a practice game to see it here.</p></div></div>}
       </Panel>

@@ -174,11 +174,11 @@ function ReviewSession({ model, depth, header }) {
             <Control disabled={previous === null} onClick={() => navigate(previous)}>Previous key moment</Control>
             <Control disabled={next === null} onClick={() => navigate(next)}>Next key moment</Control>
           </div>
-        </section>
-        <section className={`${styles.card} ${styles.variationCard}`}>
-          <strong>Principal Variation</strong>
-          {selected && <p>{variationToSan(selected.before, selected.pv).join(' ') || '—'}</p>}
-          {selected && <Link className={styles.control} to={coachReviewUrl(selected)}>Ask teacher about this move</Link>}
+          <div className={styles.variationContent}>
+            <strong>Principal Variation</strong>
+            {selected && <p>{variationToSan(selected.before, selected.pv).join(' ') || '—'}</p>}
+            {selected && <Link className={styles.control} to={coachReviewUrl(selected)}>Ask teacher about this move</Link>}
+          </div>
         </section>
       </div>
     </div>
